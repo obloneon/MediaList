@@ -23,5 +23,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Established the first stable public API for `media-list-core` and `medialist`.
 - Documented `tui/` and `gui/` as non-workspace placeholders.
 
-[Unreleased]: https://example.com/compare/v1.0.0...HEAD
-[1.0.0]: https://example.com/releases/tag/v1.0.0
+[Unreleased]: https://github.com/obloneon/MediaList/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/obloneon/MediaList/releases/tag/v1.0.0

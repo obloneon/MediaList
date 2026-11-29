@@ -1,7 +1,10 @@
 [package]
 name = "media-list-core"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
+description = "Track and manage your personal media collection"
+license = "MIT"
+repository = "https://github.com/obloneon/MediaList"
 
 [lib]
 doctest = false

@@ -501,7 +501,7 @@ dependencies = [
 
 [[package]]
 name = "media-list-core"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dirs",
  "fluent",
@@ -515,7 +515,7 @@ dependencies = [
 
 [[package]]
 name = "medialist"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "assert_cmd",
  "clap",
