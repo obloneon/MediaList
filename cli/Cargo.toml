@@ -1,0 +1,24 @@
+[package]
+name = "medialist"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+media-list-core = { path = "../media-list-core" }
+clap = { version = "4.6.7", features = ["derive"] }
+clap_complete = "4.6"
+comfy-table = "8.0.1"
+dialoguer = "0.12.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+time = { version = "0.3", features = ["serde"] }
+tempfile = "3.27.0"
+which = "8.0"
+indicatif = "0.18"
+
+[dev-dependencies]
+assert_cmd = "2.0"
+predicates = "3.0"
+
+[lints]
+workspace = true
