@@ -24,23 +24,15 @@ Media List is written in Rust as a workspace with two active crates: a core libr
 
 ### Prerequisites
 
-- [Rust](https://rustup.rs/) (edition 2024 supported toolchain)
+- A supported platform: Linux (x86-64), macOS, or Windows.
+- The prebuilt release binary needs no additional tooling.
+- To build from source or install with Cargo, install [Rust](https://rustup.rs/) with a toolchain that supports edition 2024.
 
-### Build from source
+Pick the method that fits how you want to use Media List. The prebuilt release binary is the fastest way to start; build from source if you plan to modify the code or run the latest `main`.
 
-Clone the repository and build the workspace:
+### Prebuilt release binary
 
-```sh
-git clone <repository-url>
-cd MediaList
-cargo build --release
-```
-
-The compiled CLI binary is placed at `target/release/medialist`.
-
-### Install a release binary
-
-Download the asset for your platform from the GitHub Releases page. Release assets are platform-specific; if no asset is available for your platform, build from source instead.
+Download the asset for your platform from the [GitHub Releases](https://github.com/obloneon/MediaList/releases) page. Release assets are platform-specific; if no asset is available for your platform, build from source instead.
 
 For the Linux x86-64 release asset:
 
@@ -50,56 +42,63 @@ mkdir -p ~/.local/bin
 install -m 755 medialist-1.0.0-linux-x86_64 ~/.local/bin/medialist
 ```
 
-Make sure `~/.local/bin` is on your `PATH`, then verify the installation:
+Then make sure `~/.local/bin` is on your `PATH` (see [Add to PATH](#add-to-path)) and verify the installation:
 
 ```sh
 medialist --version
 ```
 
-### Install locally
+### Build from source
 
-Install the CLI into `~/.cargo/bin` (make sure it is on your `PATH`):
+Clone the repository and build the workspace:
+
+```sh
+git clone https://github.com/obloneon/MediaList
+cd MediaList
+cargo build --release
+```
+
+The compiled CLI binary is written to `target/release/medialist`. Run it directly, or copy it onto your `PATH`:
+
+```sh
+./target/release/medialist --version
+```
+
+### Install with Cargo
+
+Install the CLI into `~/.cargo/bin` (on your `PATH` by default):
 
 ```sh
 cargo install --path cli
 ```
 
-Then generate shell completions (bash example) and reload your shell:
+### Add to PATH
+
+If you installed the binary manually (release asset or `target/release`), add its directory to your `PATH`. For the `~/.local/bin` location used above, add this to your shell profile (`~/.bashrc`, `~/.zshrc`, etc.):
+
+```sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+### Shell completions
+
+Generate completions for your shell. Bash example writing to the per-user completion directory:
 
 ```sh
 medialist completions bash > ~/.local/share/bash-completion/completions/medialist
 exec bash
 ```
 
-To also complete a shorter alias, add to `~/.bashrc`:
+For a system-wide install, write to `/etc/bash_completion.d/medialist` instead. To also complete a shorter alias, add to `~/.bashrc`:
 
 ```sh
 alias mlist='medialist'
 complete -F _medialist -o nosort -o bashdefault -o default mlist
 ```
 
-### Run tests
-
-```sh
-cargo test --workspace
-```
-
-### Run formatting and Clippy
-
-The workspace enforces `clippy::all`, `clippy::pedantic`, and `clippy::nursery` as warnings, and forbids `unsafe_code`:
-
-```sh
-cargo fmt --all -- --check
-cargo clippy --workspace --all-targets -- -D warnings
-```
-
-### Continuous integration
-
-GitHub Actions runs the formatting, Clippy, and test checks on Ubuntu and builds the release workspace on Ubuntu, macOS, and Windows for every push and pull request. The workflow is defined in `.github/workflows/ci.yml`.
-
 ## Usage
 
-The CLI binary is named `medialist` (set via `clap`'s `name` attribute). All examples below invoke `medialist`; replace with the actual binary name or path as needed.
+The CLI binary is named `medialist`. All examples below invoke `medialist`; replace with the actual binary name or path as needed.
 
 Global options:
 
@@ -328,14 +327,6 @@ Exported JSONL preserves group structure:
 medialist import entries.jsonl
 ```
 
-### Shell completions
-
-Generate shell completion scripts:
-
-```sh
-medialist completions bash > /etc/bash_completion.d/medialist
-```
-
 ### Delete an entry
 
 Prompts for confirmation unless `--skip-confirm` is passed:
@@ -392,6 +383,28 @@ existing directory (or ends with `/`), `media_list.json` is appended automatical
 no file lock or version check. Do not run multiple writing commands against the same data
 file concurrently; serialize them from scripts or cron jobs. Concurrent read-only commands
 are safe.
+
+## Development
+
+### Build and test
+
+```sh
+cargo build --release
+cargo test --workspace
+```
+
+### Formatting and Clippy
+
+The workspace enforces `clippy::all`, `clippy::pedantic`, and `clippy::nursery` as warnings, and forbids `unsafe_code`:
+
+```sh
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+```
+
+### Continuous integration
+
+GitHub Actions runs the formatting, Clippy, and test checks on Ubuntu and builds the release workspace on Ubuntu, macOS, and Windows for every push and pull request. The workflow is defined in `.github/workflows/ci.yml`.
 
 ## Project Structure
 
