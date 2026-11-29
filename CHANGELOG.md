@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-11-29
+
+### Added
+
+- Media tracking for films, series, books, comics, video games, and board games.
+- Progress tracking, multi-criterion ratings, tags, groups, search, filtering,
+  sorting, statistics, configuration, and localized English/German output.
+- JSON storage with validation and atomic writes.
+- CSV, Markdown, and JSONL export plus JSONL import.
+- Shell completions and structured CLI error handling.
+
+### Changed
+
+- Established the first stable public API for `media-list-core` and `medialist`.
+- Documented `tui/` and `gui/` as non-workspace placeholders.
+
+[Unreleased]: https://example.com/compare/v1.0.0...HEAD
+[1.0.0]: https://example.com/releases/tag/v1.0.0
