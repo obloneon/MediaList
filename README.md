@@ -16,7 +16,7 @@ Media List is written in Rust as a workspace with two active crates: a core libr
 - **Export**: Export entries to CSV, Markdown (with detail tables), or JSONL. Filter with `--completed-only`.
 - **Import**: Bulk-import entries from JSON Lines files with progress bar.
 - **Stats**: Collection statistics with type/status breakdown, average scores, activity, and top tags.
-- **Configuration**: Persist language, rating display mode, list display mode, and active shortlist size.
+- **Configuration**: Persist language, rating display mode, list display mode, list page size, active shortlist size, and the data-file location.
 - **Internationalization**: English (`en-US`) and German (`de-DE`) UI via Fluent message bundles.
 - **Safe storage**: Atomic JSON writes to `media_list.json` with schema versioning and validation on every load and save. Single-writer use only; concurrent writers are not supported.
 
@@ -37,6 +37,24 @@ cargo build --release
 ```
 
 The compiled CLI binary is placed at `target/release/medialist`.
+
+### Install a release binary
+
+Download the asset for your platform from the GitHub Releases page. Release assets are platform-specific; if no asset is available for your platform, build from source instead.
+
+For the Linux x86-64 release asset:
+
+```sh
+chmod +x medialist-1.0.0-linux-x86_64
+mkdir -p ~/.local/bin
+install -m 755 medialist-1.0.0-linux-x86_64 ~/.local/bin/medialist
+```
+
+Make sure `~/.local/bin` is on your `PATH`, then verify the installation:
+
+```sh
+medialist --version
+```
 
 ### Install locally
 
@@ -63,16 +81,21 @@ complete -F _medialist -o nosort -o bashdefault -o default mlist
 ### Run tests
 
 ```sh
-cargo test
+cargo test --workspace
 ```
 
-### Run clippy (workspace lints)
+### Run formatting and Clippy
 
 The workspace enforces `clippy::all`, `clippy::pedantic`, and `clippy::nursery` as warnings, and forbids `unsafe_code`:
 
 ```sh
-cargo clippy --all-targets
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
 ```
+
+### Continuous integration
+
+GitHub Actions runs the formatting, Clippy, and test checks on Ubuntu and builds the release workspace on Ubuntu, macOS, and Windows for every push and pull request. The workflow is defined in `.github/workflows/ci.yml`.
 
 ## Usage
 
@@ -176,6 +199,7 @@ medialist list --sort status --list-display-mode all
 Status and tag filters apply to media items; when either is present, groups are hidden and
 results are returned flat.
 
+```sh
 # Machine-readable JSON output
 medialist list --format json
 
@@ -322,14 +346,6 @@ medialist delete 1 --skip-confirm
 
 Groups containing child works cannot be deleted until the children are removed.
 
-Prompts for confirmation unless `--skip-confirm` is passed:
-
-```sh
-medialist delete 1 --skip-confirm
-```
-
-Groups containing child works cannot be deleted until the children are removed.
-
 ### Configuration
 
 Read and write persistent configuration (stored in the platform config directory under `media_list/config.json`):
@@ -385,54 +401,66 @@ MediaList/
 ├── Cargo.lock
 ├── .gitignore
 ├── README.md
+├── CHANGELOG.md
+├── LICENSE.md
+├── .github/
+│   └── workflows/
+│       └── ci.yml              # Format, Clippy, test, and multi-OS release builds
+├── locales/                    # Fluent message bundles (bundled into the binary)
+│   ├── en-US/main.ftl
+│   └── de-DE/main.ftl
 ├── media-list-core/            # Core library: domain, application logic, storage, i18n
 │   ├── Cargo.toml
-│   ├── src/
-│   │   ├── lib.rs              # Public API re-exports
-│   │   ├── config.rs           # Persistent user configuration (language, rating mode, ...)
-│   │   ├── domain/
-│   │   │   ├── mod.rs
-│   │   │   ├── entry.rs        # WorkEntry, GroupEntry, Entry, MediaList, SCHEMA_VERSION
-│   │   │   ├── tags.rs         # Tag, TagRegistry, TagResolution (case-insensitive dedup)
-│   │   │   └── types.rs        # Status, MediaType, RatingDisplay, Rating, Scores, MediaSpecifics
-│   │   ├── application/
-│   │   │   ├── mod.rs          # find_entry, next_id, commit, empty_specifics, now, today
-│   │   │   ├── add_work.rs
-│   │   │   ├── update_work.rs
-│   │   │   ├── delete_work.rs
-│   │   │   ├── rate.rs
-│   │   │   ├── progress.rs
-│   │   │   ├── increment.rs
-│   │   │   ├── search.rs
-│   │   │   └── tags.rs
-│   │   ├── error.rs            # CoreError
-│   │   ├── media_config.rs     # Per-media-type criteria weights, note templates, additional fields
-│   │   ├── ports/
-│   │   │   ├── mod.rs
-│   │   │   ├── confirmer.rs    # Confirmer trait (deletion confirmation)
-│   │   │   ├── list_store.rs   # ListStore trait (storage boundary)
-
-│   │   ├── query/
-│   │   │   └── mod.rs          # Filter, ListDisplayMode, SortKey, query()
-│   │   ├── scoring/
-│   │   │   └── mod.rs          # total_score, group_scores, group_progress, group_duration
-│   │   ├── storage/
-│   │   │   └── mod.rs          # JsonFileStore (atomic JSON read/write + validation)
-│   │   ├── text/
-│   │   │   └── mod.rs          # Fluent-based i18n (en-US, de-DE)
-│   │   └── validation/
-│   │       └── mod.rs          # validate_entry, validate_list, ValidationError
-│   └── locales/                # Fluent message bundles (bundled into the binary)
-│       ├── en-US/main.ftl
-│       └── de-DE/main.ftl
-├── cli/                        # Command-line interface (clap, dialoguer, comfy-table)
+│   └── src/
+│       ├── lib.rs              # Public API re-exports
+│       ├── config/
+│       │   └── mod.rs          # Persistent user configuration
+│       ├── domain/
+│       │   ├── mod.rs
+│       │   ├── entry.rs        # WorkEntry, GroupEntry, Entry, MediaList, SCHEMA_VERSION
+│       │   ├── tags.rs         # Tag, TagRegistry, TagResolution
+│       │   └── types.rs        # Status, MediaType, RatingDisplay, Rating, Scores, MediaSpecifics
+│       ├── application/
+│       │   ├── mod.rs          # Shared application helpers
+│       │   ├── add_media_item.rs
+│       │   ├── update_media_item.rs
+│       │   ├── delete_media_item.rs
+│       │   ├── rebuild_entry.rs
+│       │   ├── rate.rs
+│       │   ├── increment.rs
+│       │   ├── search.rs
+│       │   ├── tags.rs
+│       │   ├── config.rs
+│       │   └── import_media_items.rs
+│       ├── error.rs            # CoreError
+│       ├── media_config/
+│       │   └── mod.rs          # Per-media-type criteria, note templates, extra fields
+│       ├── ports/
+│       │   ├── mod.rs
+│       │   ├── confirmer.rs    # Confirmer trait
+│       │   └── list_store.rs   # ListStore trait
+│       ├── query/
+│       │   └── mod.rs          # Filter, ListDisplayMode, SortKey, query()
+│       ├── scoring/
+│       │   └── mod.rs          # total_score, group_scores, group_progress, group_duration
+│       ├── storage/
+│       │   └── mod.rs          # JsonFileStore
+│       ├── text/
+│       │   └── mod.rs          # Fluent-based i18n
+│       └── validation/
+│           └── mod.rs          # validate_entry, validate_list, ValidationError
+├── cli/                        # Command-line interface
 │   ├── Cargo.toml
 │   ├── src/
-│   │   ├── main.rs             # Command dispatch and interactive adapters
-│   │   ├── cli.rs              # clap command definitions (subcommands, enums)
-│   │   └── adapters.rs         # CLI renderer, confirmer, input helpers, table printing
+│   │   ├── main.rs             # Command dispatch and error/exit-code handling
+│   │   ├── cli.rs              # clap command definitions
+│   │   ├── adapters.rs         # Renderer, confirmer, input helpers, table printing
+│   │   ├── editor.rs           # Note editor integration
+│   │   └── commands/           # config, data, entry, group, misc, query, stats, tag
 │   └── tests/
-│       └── cli_tests.rs        # Integration tests (assert_cmd, predicates, tempfile)
+│       └── cli_tests.rs        # Integration tests
+├── tui/                        # Placeholder for a future TUI frontend
+└── gui/                        # Placeholder for a future GUI frontend
 ```
 
 ### Crate responsibilities
@@ -453,7 +481,7 @@ The `tui/` and `gui/` directories are placeholders for future frontends. They ar
 ### Runtime dependencies
 
 **media-list-core**
-- `chrono` — date and time handling (with `serde` support)
+- `time` — date and time handling (with `serde` support)
 - `fluent` + `unic-langid` — internationalization (Fluent message bundles)
 - `serde` + `serde_json` — serialization and JSON storage
 - `thiserror` — error handling
@@ -461,14 +489,18 @@ The `tui/` and `gui/` directories are placeholders for future frontends. They ar
 
 **medialist**
 - `media-list-core` (path dependency)
-- `clap` (with `derive`) — command-line argument parsing
+- `clap` (with `derive`) + `clap_complete` — argument parsing and shell completions
 - `comfy-table` — terminal table rendering
 - `dialoguer` — interactive prompts and selections
-- `dirs`, `chrono` — re-exported/shared utilities
+- `serde` + `serde_json` — configuration and data serialization
+- `time` — date/time formatting
+- `tempfile` — temporary-file support
+- `which` — editor lookup
+- `indicatif` — import progress display
 
 ### Development dependencies
 
-- `tempfile` — temporary directories for tests
+- `tempfile` — temporary directories for core tests
 - `assert_cmd` + `predicates` — CLI integration testing
 
 ### Toolchain
@@ -476,6 +508,7 @@ The `tui/` and `gui/` directories are placeholders for future frontends. They ar
 - Language: Rust (edition 2024)
 - Cargo resolver: 2
 - Lints: `unsafe_code = "forbid"`; `clippy::all`, `clippy::pedantic`, `clippy::nursery` as warnings
+- CI: GitHub Actions on Ubuntu, macOS, and Windows
 
 ## Data Format
 
@@ -513,14 +546,20 @@ Example entry structure:
 }
 ```
 
+## Implementation Process
+
+Media List was built iteratively as a Rust workspace. The initial implementation and much of the later refactoring were AI-assisted using **Kilo Code** with the `kilo-auto/free` model route. Human direction defined the scope and review criteria; AI assistance was used to generate and refine code, tests, documentation, and release tooling.
+
+AI output was not treated as authoritative. Each stage was validated locally with formatting, Clippy, and the workspace test suite, and the resulting changes were reviewed for correctness, idiomatic Rust, localization coverage, and CLI behavior. This section records how the project was produced; it does not replace the contribution and review requirements below.
+
 ## Contribution Guidelines
 
 Contributions are welcome. Please follow these guidelines:
 
 1. **Fork the repository** and create a feature branch from `main`.
-2. **Run the test suite** before submitting: `cargo test`.
-3. **Run clippy** and ensure no new warnings: `cargo clippy --all-targets`.
-4. **Format your code**: `cargo fmt --check` (or `cargo fmt` to apply).
+2. **Format your code**: `cargo fmt --all -- --check` (or `cargo fmt --all` to apply).
+3. **Run Clippy** with warnings denied: `cargo clippy --workspace --all-targets -- -D warnings`.
+4. **Run the test suite**: `cargo test --workspace`.
 5. **Write tests** for new functionality, including unit tests in the core crate and CLI integration tests in `cli/tests/`.
 6. **Update the README** and any affected locale files (`locales/en-US/main.ftl`, `locales/de-DE/main.ftl`) when adding user-facing strings.
 7. **Open a pull request** with a clear description of the changes and the problem they solve.
@@ -534,7 +573,7 @@ Contributions are welcome. Please follow these guidelines:
 
 ## Licensing
 
-No LICENSE file is present in this repository. By default, all rights are reserved. If you intend to contribute or use this project, please contact the repository maintainer to clarify licensing terms.
+Media List is licensed under the MIT License. See `LICENSE.md` for the full text.
 
 ## Media Type and Status Reference
 
