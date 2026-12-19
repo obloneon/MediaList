@@ -5,7 +5,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.1] - 2026-12-19
 
 ## [1.0.0] - 2026-11-29
 
@@ -23,5 +23,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Established the first stable public API for `media-list-core` and `medialist`.
 - Documented `tui/` and `gui/` as non-workspace placeholders.
 
-[Unreleased]: https://github.com/obloneon/MediaList/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/obloneon/MediaList/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/obloneon/MediaList/releases/tag/v1.0.1
 [1.0.0]: https://github.com/obloneon/MediaList/releases/tag/v1.0.0

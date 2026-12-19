@@ -1,6 +1,6 @@
 [package]
 name = "media-list-core"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 description = "Track and manage your personal media collection"
 license = "MIT"
