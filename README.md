@@ -37,10 +37,12 @@ Download the asset for your platform from the [GitHub Releases](https://github.c
 For the Linux x86-64 release asset:
 
 ```sh
-chmod +x medialist_cli-1.0.0-linux-x86_64
+chmod +x medialist_cli-<VERSION>-linux-x86_64
 mkdir -p ~/.local/bin
-install -m 755 medialist_cli-1.0.0-linux-x86_64 ~/.local/bin/medialist
+install -m 755 medialist_cli-<VERSION>-linux-x86_64 ~/.local/bin/medialist
 ```
+
+Replace `<VERSION>` with the release version you are installing (e.g. `1.0.0`). Release assets are versioned, so use the filename matching the asset you downloaded from the [GitHub Releases](https://github.com/obloneon/MediaList/releases) page.
 
 Then make sure `~/.local/bin` is on your `PATH` (see [Add to PATH](#add-to-path)) and verify the installation:
 
