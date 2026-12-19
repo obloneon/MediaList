@@ -248,7 +248,7 @@ fn group_info_string(
                 })
                 .sum();
             if total_hours > 0.0 {
-                format!("{total_hours:.1}h")
+                format!("{total_hours:.1}{}", text.message("unit-hours"))
             } else {
                 String::new()
             }

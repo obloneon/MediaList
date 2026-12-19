@@ -207,7 +207,7 @@ error-tag-set-exclusive = --set kann nicht mit --add oder --remove kombiniert we
 
 # Units
 unit-minutes = Min
-unit-hours = Std
+unit-hours = h
 unit-unknown = ?
 group-contains = enthält: { $count }
 
