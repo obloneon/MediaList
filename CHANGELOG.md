@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.1] - 2026-12-19
 
+### Added
+
+- Release year now shows behind the Title
+
+### Changed
+
+- Changed german locale to use "h" for abbreviating hours
+- Updated README with version-agnostic installation instructions
+
 ## [1.0.0] - 2026-11-29
 
 ### Added
