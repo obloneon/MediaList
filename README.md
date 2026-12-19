@@ -164,6 +164,8 @@ Compact mode (default): standalone media items and groups without child rows (gr
 medialist list
 ```
 
+The release year is appended to each title when set, e.g. `One Piece (1999)`.
+
 Flat mode: every media item listed independently, groups hidden:
 
 ```sh
@@ -214,6 +216,8 @@ In non-interactive shells, all pages are printed without prompting.
 ```sh
 medialist show 1
 ```
+
+The release year is appended to the title when set, e.g. `One Piece (1999)`.
 
 ### Search for an entry
 

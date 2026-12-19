@@ -108,7 +108,7 @@ fn add_result_row(
     rating_display: RatingDisplay,
     show_children: bool,
 ) {
-    let (id, media_type, status_str, title, info_str, score_str) = match entry {
+    let (id, media_type, status_str, title, release_year, info_str, score_str) = match entry {
         Entry::MediaItem(item) => {
             let info = info_string(item, text);
             let score = score_string(item, rating_display);
@@ -118,6 +118,7 @@ fn add_result_row(
                 item.media_type,
                 status_str,
                 item.title.clone(),
+                item.release_year,
                 info,
                 score,
             )
@@ -131,6 +132,7 @@ fn add_result_row(
                 group.media_type,
                 status_str,
                 group.title.clone(),
+                None,
                 info,
                 score,
             )
@@ -146,7 +148,10 @@ fn add_result_row(
 
     table.add_row(vec![
         Cell::new(id.to_string()).set_alignment(CellAlignment::Center),
-        Cell::new(format!("{indent_str}{title}")),
+        Cell::new(format!(
+            "{indent_str}{title}{}",
+            release_year_suffix(release_year)
+        )),
         Cell::new(type_str).set_alignment(CellAlignment::Center),
         Cell::new(status_str).set_alignment(CellAlignment::Center),
         Cell::new(info_str).set_alignment(CellAlignment::Center),
@@ -345,9 +350,20 @@ fn format_progress(media_item: &MediaItem, text: &Text) -> String {
     }
 }
 
+fn release_year_suffix(release_year: Option<u16>) -> String {
+    match release_year {
+        Some(year) => format!(" ({year})"),
+        None => String::new(),
+    }
+}
+
 /// Print entry.
 pub fn print_entry(media_item: &MediaItem, text: &Text, rating_display: RatingDisplay) {
-    println!("{}", media_item.title);
+    println!(
+        "{}{}",
+        media_item.title,
+        release_year_suffix(media_item.release_year)
+    );
     println!("{}", title_divider());
 
     let mut fields: Vec<(String, String)> = Vec::new();
@@ -532,7 +548,11 @@ pub fn print_group(
             println!("{}", divider());
         }
 
-        println!("> {}", child.title);
+        println!(
+            "> {}{}",
+            child.title,
+            release_year_suffix(child.release_year)
+        );
 
         let mut fields: Vec<(String, String)> = Vec::new();
         fields.push((
