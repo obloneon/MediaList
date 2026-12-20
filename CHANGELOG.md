@@ -5,11 +5,27 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-20
+
+### Added
+
+- `--total` flag on `add` for total episode/chapter count (series/book/comic)
+- `--value` flag on `add` for progress value (episodes watched/chapters read) (series/book/comic)
+- Interactive prompts for `--total` and `--value` when not provided
+
+### Changed
+
+- Renamed CLI crate from `medialist` to `medialist_cli`; binary now reports `medialist cli <version>`
+- Export/import help descriptions corrected
+- `medialist --version` prints `medialist cli <version>`
+- Film runtime in stats activity section only counts when status is completed
+- Star5 total score displayed with one decimal for finer ranking granularity
+
 ## [1.0.1] - 2026-12-19
 
 ### Added
 
-- Release year now shows behind the Title
+- Release year now shows behind the title
 
 ### Changed
 

@@ -281,13 +281,20 @@ fn info_string(media_item: &MediaItem, text: &Text) -> String {
     }
 }
 
+/// Format a total score (0-100) for display.
+/// Stars5 and Stars10 show one decimal for finer granularity in rankings.
+fn format_total_score(score: f64, rating_display: RatingDisplay) -> String {
+    if rating_display == RatingDisplay::Stars5 {
+        format!("{:.1}/5", score / 20.0)
+    } else {
+        let rating = media_list_core::domain::Rating::new(score.round() as u8);
+        rating.display(rating_display)
+    }
+}
+
 fn score_string(media_item: &MediaItem, rating_display: RatingDisplay) -> String {
-    media_list_core::scoring::total_score(&media_item.scores, media_item.media_type).map_or_default(
-        |score: f64| {
-            let rating = media_list_core::domain::Rating::new(score.round() as u8);
-            rating.display(rating_display)
-        },
-    )
+    media_list_core::scoring::total_score(&media_item.scores, media_item.media_type)
+        .map_or_default(|score: f64| format_total_score(score, rating_display))
 }
 
 fn group_total_score(group: &GroupEntry, children: &[&MediaItem]) -> Option<f64> {
@@ -309,10 +316,8 @@ fn group_score_string(
     children: &[&MediaItem],
     rating_display: RatingDisplay,
 ) -> String {
-    group_total_score(group, children).map_or_default(|score| {
-        let rating = media_list_core::domain::Rating::new(score.round() as u8);
-        rating.display(rating_display)
-    })
+    group_total_score(group, children)
+        .map_or_default(|score| format_total_score(score, rating_display))
 }
 
 const DIVIDER_LEN: usize = 31;
@@ -427,8 +432,10 @@ pub fn print_entry(media_item: &MediaItem, text: &Text, rating_display: RatingDi
     if let Some(total) =
         media_list_core::scoring::total_score(&media_item.scores, media_item.media_type)
     {
-        let rating = media_list_core::domain::Rating::new(total.round() as u8);
-        score_fields.push((text.message("field-total"), rating.display(rating_display)));
+        score_fields.push((
+            text.message("field-total"),
+            format_total_score(total, rating_display),
+        ));
     }
     let criteria = [
         (Criterion::Concept, media_item.scores.concept),
@@ -513,10 +520,9 @@ pub fn print_group(
     }
 
     if let Some(total_score) = group_total_score(group, children) {
-        let rating = media_list_core::domain::Rating::new(total_score.round() as u8);
         fields.push((
             text.message("group-total-score"),
-            rating.display(rating_display),
+            format_total_score(total_score, rating_display),
         ));
     }
 
