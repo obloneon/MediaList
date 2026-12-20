@@ -585,21 +585,13 @@ pub fn add(
     {
         return Err(app_message(text, "error-playtime-game"));
     }
-    if total.is_some()
+    if (total.is_some() || value.is_some())
         && !matches!(
             resolved_media_type,
             MediaType::Series | MediaType::Book | MediaType::Comic
         )
     {
-        return Err(app_message(text, "error-total-type"));
-    }
-    if value.is_some()
-        && !matches!(
-            resolved_media_type,
-            MediaType::Series | MediaType::Book | MediaType::Comic
-        )
-    {
-        return Err(app_message(text, "error-value-type"));
+        return Err(app_message(text, "error-progress-type"));
     }
     let episode_runtime = if resolved_media_type == MediaType::Series && episode_runtime.is_none() {
         get_optional_input::<u32>(text, "prompt-episode-runtime", None)?

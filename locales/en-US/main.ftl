@@ -28,7 +28,6 @@ prompt-release-year = Release year
 prompt-note = Note
 prompt-parent-id = Parent group ID (optional)
 prompt-media-type = Media type
-prompt-media-type-optional = Media type (current: { $current }, leave empty to keep)
 prompt-status = Status
 prompt-status-optional = Status (current: { $current }, leave empty to keep)
 confirm-delete = Are you sure you want to delete “{ $title }”?
@@ -58,7 +57,6 @@ field-total-chapters = Total chapters
 field-hours-played = Hours
 
 # Field labels (for detail view)
-field-id = ID
 field-type = Type
 field-status = Status
 field-title = Title
@@ -79,11 +77,8 @@ table-type = Type
 table-status = Status
 table-info = Info
 table-score = Score
-last-modified = Last Edited
 
 # Group progress
-group-progress-series = Episodes
-group-progress-chapters = Chapters
 group-type = Group
 group-entries = Entries
 
@@ -134,8 +129,6 @@ error-prefix = Error: { $message }
 error-empty-input = Input cannot be empty.
 error-invalid-input = Invalid input.
 error-invalid-rating = Invalid rating. Allowed values are 0 to 100.
-error-invalid-rating-input = Invalid rating: { $detail }
-error-invalid-media-type = Invalid media type.
 error-invalid-status = Invalid status.
 error-not-a-media-item = This command only works for media items, not groups.
 delete-declined = Deletion cancelled.
@@ -147,11 +140,9 @@ updated-entry = Entry { $id } updated.
 status-overridden = { $title }: requested status { $requested } was changed to { $actual } because progress is { $progress }/{ $total }.
 rebuilt-entry = Entry rebuilt with ID { $id }.
 updated-ratings = Ratings for entry { $id } updated.
-updated-progress = Progress for entry { $id } updated.
 deleted-entry = Entry { $id } deleted.
 increment-prompt = Select entry to increment
 no-recent-entries = No recently active entries found.
-increment-success = { $title }: { $progress }
 increment-change = Progress for { $title } increased from { $before } to { $after }.
 increment-noop-zero = { $title } was not changed because the increment amount was zero.
 increment-noop-at-max = { $title } is already at { $progress }; nothing changed.
@@ -177,8 +168,6 @@ error-invalid-list-page-size = list-page-size must be a number greater than 0.
 error-episode-runtime-series = --episode-runtime is only valid for series.
 error-runtime-film = --runtime is only valid for films.
 error-playtime-game = --playtime is only valid for video and board games.
-error-total-type = --total is only valid for series, books, and comics.
-error-value-type = --value is only valid for series, books, and comics.
 error-progress-type = --value/--total are only valid for series, books, and comics.
 error-specific-field-mismatch = { $field } is not valid for { $media_type }.
 error-progress-not-supported = Progress is not valid for { $media_type }.

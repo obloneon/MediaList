@@ -28,7 +28,6 @@ prompt-release-year = Erscheinungsjahr
 prompt-note = Notiz
 prompt-parent-id = Gruppen-ID (optional)
 prompt-media-type = Medientyp
-prompt-media-type-optional = Medientyp (aktuell: { $current }, leer lassen zum Behalten)
 prompt-status = Status
 prompt-status-optional = Status (aktuell: { $current }, leer lassen zum Behalten)
 confirm-delete = Eintrag „{ $title }“ wirklich löschen?
@@ -58,7 +57,6 @@ field-total-chapters = Kapitel insgesamt
 field-hours-played = Stunden
 
 # Field labels (for detail view)
-field-id = ID
 field-type = Typ
 field-status = Status
 field-title = Titel
@@ -79,11 +77,8 @@ table-type = Typ
 table-status = Status
 table-info = Info
 table-score = Bewertung
-last-modified = Zuletzt bearbeitet
 
 # Group progress
-group-progress-series = Folgen
-group-progress-chapters = Kapitel
 group-type = Gruppe
 group-entries = Einträge
 
@@ -134,8 +129,6 @@ error-prefix = Fehler: { $message }
 error-empty-input = Eingabe darf nicht leer sein.
 error-invalid-input = Ungültige Eingabe.
 error-invalid-rating = Ungültige Bewertung. Erlaubte Werte sind 0 bis 100.
-error-invalid-rating-input = Ungültige Bewertung: { $detail }
-error-invalid-media-type = Ungültiger Medientyp.
 error-invalid-status = Ungültiger Status.
 error-not-a-media-item = Dieser Befehl funktioniert nur für Medieneinträge, nicht für Gruppen.
 delete-declined = Löschen abgebrochen.
@@ -147,11 +140,9 @@ updated-entry = Eintrag { $id } aktualisiert.
 status-overridden = „{ $title }“: Der angeforderte Status { $requested } wurde auf { $actual } geändert, weil der Fortschritt { $progress }/{ $total } beträgt.
 rebuilt-entry = Eintrag mit ID { $id } neu aufgebaut.
 updated-ratings = Bewertungen für Eintrag { $id } aktualisiert.
-updated-progress = Fortschritt für Eintrag { $id } aktualisiert.
 deleted-entry = Eintrag { $id } gelöscht.
 increment-prompt = Eintrag zum Inkrementieren auswählen
 no-recent-entries = Keine kürzlich aktiven Einträge gefunden.
-increment-success = { $title }: { $progress }
 increment-change = Der Fortschritt von „{ $title }“ wurde von { $before } auf { $after } erhöht.
 increment-noop-zero = „{ $title }“ wurde nicht geändert, weil der Inkrementbetrag 0 ist.
 increment-noop-at-max = „{ $title }“ ist bereits bei { $progress }; nichts geändert.
@@ -177,8 +168,6 @@ error-invalid-list-page-size = list-page-size muss eine Zahl größer als 0 sein
 error-episode-runtime-series = --episode-runtime ist nur für Serien gültig.
 error-runtime-film = --runtime ist nur für Filme gültig.
 error-playtime-game = --playtime ist nur für Video- und Brettspiele gültig.
-error-total-type = --total ist nur für Serien, Bücher und Comics gültig.
-error-value-type = --value ist nur für Serien, Bücher und Comics gültig.
 error-progress-type = --value/--total sind nur für Serien, Bücher und Comics gültig.
 error-specific-field-mismatch = { $field } ist für { $media_type } nicht gültig.
 error-progress-not-supported = Fortschritt ist für { $media_type } nicht gültig.
