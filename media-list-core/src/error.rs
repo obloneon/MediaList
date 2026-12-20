@@ -164,4 +164,8 @@ pub enum SpecificField {
     Runtime,
     /// Game playtime.
     Playtime,
+    /// Total episode or chapter count.
+    Total,
+    /// Progress value (episodes watched / chapters read).
+    Value,
 }

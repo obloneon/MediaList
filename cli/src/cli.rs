@@ -98,6 +98,20 @@ pub enum Commands {
         )]
         playtime: Option<f32>,
 
+        #[arg(
+            long,
+            value_name = "COUNT",
+            help = "Total episode or chapter count (series/book/comic only)"
+        )]
+        total: Option<u32>,
+
+        #[arg(
+            long,
+            value_name = "COUNT",
+            help = "Progress value: episodes watched / chapters read (series/book/comic only)"
+        )]
+        value: Option<u32>,
+
         #[arg(long, help = "Parent group ID (0 for none)")]
         parent_id: Option<u32>,
 

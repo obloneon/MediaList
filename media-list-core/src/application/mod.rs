@@ -137,6 +137,8 @@ pub(crate) const fn apply_specific_fields(
     episode_runtime: Option<u32>,
     runtime: Option<u32>,
     playtime: Option<f32>,
+    total: Option<u32>,
+    value: Option<u32>,
 ) -> Result<(), CoreError> {
     if episode_runtime.is_some() && !matches!(specifics, MediaSpecifics::Series { .. }) {
         return Err(CoreError::SpecificFieldMismatch {
@@ -161,6 +163,32 @@ pub(crate) const fn apply_specific_fields(
             media_type: media_type_for_specifics(specifics),
         });
     }
+    if total.is_some()
+        && !matches!(
+            specifics,
+            MediaSpecifics::Series { .. }
+                | MediaSpecifics::Book { .. }
+                | MediaSpecifics::Comic { .. }
+        )
+    {
+        return Err(CoreError::SpecificFieldMismatch {
+            field: crate::error::SpecificField::Total,
+            media_type: media_type_for_specifics(specifics),
+        });
+    }
+    if value.is_some()
+        && !matches!(
+            specifics,
+            MediaSpecifics::Series { .. }
+                | MediaSpecifics::Book { .. }
+                | MediaSpecifics::Comic { .. }
+        )
+    {
+        return Err(CoreError::SpecificFieldMismatch {
+            field: crate::error::SpecificField::Value,
+            media_type: media_type_for_specifics(specifics),
+        });
+    }
 
     if let (
         Some(minutes),
@@ -171,6 +199,25 @@ pub(crate) const fn apply_specific_fields(
     ) = (episode_runtime, &mut *specifics)
     {
         *episode_duration_min = Some(minutes);
+    }
+
+    if let Some(count) = total {
+        match &mut *specifics {
+            MediaSpecifics::Series { total: t, .. }
+            | MediaSpecifics::Book { total: t, .. }
+            | MediaSpecifics::Comic { total: t, .. } => *t = Some(count),
+            _ => {}
+        }
+    }
+
+    if let Some(progress) = value {
+        match &mut *specifics {
+            MediaSpecifics::Series { watched, .. } => *watched = progress,
+            MediaSpecifics::Book { read, .. } | MediaSpecifics::Comic { read, .. } => {
+                *read = progress
+            }
+            _ => {}
+        }
     }
 
     match (specifics, runtime, playtime) {

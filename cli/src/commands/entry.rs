@@ -555,6 +555,8 @@ pub fn add(
     episode_runtime: Option<u32>,
     runtime: Option<u32>,
     playtime: Option<f32>,
+    total: Option<u32>,
+    value: Option<u32>,
     parent_id: Option<u32>,
     note: Option<&String>,
     editor: bool,
@@ -583,6 +585,22 @@ pub fn add(
     {
         return Err(app_message(text, "error-playtime-game"));
     }
+    if total.is_some()
+        && !matches!(
+            resolved_media_type,
+            MediaType::Series | MediaType::Book | MediaType::Comic
+        )
+    {
+        return Err(app_message(text, "error-total-type"));
+    }
+    if value.is_some()
+        && !matches!(
+            resolved_media_type,
+            MediaType::Series | MediaType::Book | MediaType::Comic
+        )
+    {
+        return Err(app_message(text, "error-value-type"));
+    }
     let episode_runtime = if resolved_media_type == MediaType::Series && episode_runtime.is_none() {
         get_optional_input::<u32>(text, "prompt-episode-runtime", None)?
     } else {
@@ -601,6 +619,24 @@ pub fn add(
         get_optional_input_default::<f32>(text, "prompt-playtime", None, &0.0)?
     } else {
         playtime
+    };
+    let total = if matches!(
+        resolved_media_type,
+        MediaType::Series | MediaType::Book | MediaType::Comic
+    ) && total.is_none()
+    {
+        get_optional_input::<u32>(text, "prompt-total", None)?
+    } else {
+        total
+    };
+    let value = if matches!(
+        resolved_media_type,
+        MediaType::Series | MediaType::Book | MediaType::Comic
+    ) && value.is_none()
+    {
+        get_optional_input::<u32>(text, "prompt-progress-value", None)?
+    } else {
+        value
     };
     let resolved_release_year =
         get_optional_input::<u16>(text, "prompt-release-year", release_year)?;
@@ -641,6 +677,8 @@ pub fn add(
         episode_runtime,
         runtime,
         playtime,
+        total,
+        value,
         note: resolved_note,
         tags: resolved_tags,
         parent_id: resolved_parent_id,

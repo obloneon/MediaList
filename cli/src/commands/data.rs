@@ -157,6 +157,8 @@ pub fn import(
             episode_runtime: None,
             runtime: None,
             playtime: None,
+            total: None,
+            value: None,
             specifics: import_line.specifics,
             scores: import_line.scores,
             completed_date: import_line.completed_date,

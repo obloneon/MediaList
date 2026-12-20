@@ -437,6 +437,8 @@ fn run_store_command(
             episode_runtime,
             runtime,
             playtime,
+            total,
+            value,
             parent_id,
             note,
             editor,
@@ -454,6 +456,8 @@ fn run_store_command(
             episode_runtime,
             runtime,
             playtime,
+            total,
+            value,
             parent_id,
             note.as_ref(),
             editor,
@@ -658,6 +662,8 @@ const fn specific_field_key(field: media_list_core::error::SpecificField) -> &'s
         media_list_core::error::SpecificField::EpisodeRuntime => "field-episode-runtime",
         media_list_core::error::SpecificField::Runtime => "field-runtime",
         media_list_core::error::SpecificField::Playtime => "field-playtime",
+        media_list_core::error::SpecificField::Total => "field-total",
+        media_list_core::error::SpecificField::Value => "field-value",
     }
 }
 

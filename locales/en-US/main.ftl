@@ -42,12 +42,14 @@ prompt-list-page-size = List page size
 prompt-episode-runtime = Episode runtime in minutes
 prompt-runtime = Film runtime in minutes
 prompt-playtime = Play time in hours
+prompt-total = Total episode or chapter count
 prompt-progress-value = Progress value
 prompt-progress-total = Progress total
 prompt-show-more = Show more? (y/n)
 
 # Additional media fields
 field-runtime-minutes = Runtime
+field-value = Progress value
 field-episodes-watched = Episodes watched
 field-total-episodes = Total episodes
 field-episode-runtime-minutes = Episode runtime (minutes)
@@ -175,6 +177,8 @@ error-invalid-list-page-size = list-page-size must be a number greater than 0.
 error-episode-runtime-series = --episode-runtime is only valid for series.
 error-runtime-film = --runtime is only valid for films.
 error-playtime-game = --playtime is only valid for video and board games.
+error-total-type = --total is only valid for series, books, and comics.
+error-value-type = --value is only valid for series, books, and comics.
 error-progress-type = --value/--total are only valid for series, books, and comics.
 error-specific-field-mismatch = { $field } is not valid for { $media_type }.
 error-progress-not-supported = Progress is not valid for { $media_type }.

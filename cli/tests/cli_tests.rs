@@ -18,7 +18,7 @@ impl TestCli {
     }
 
     fn cmd(&self) -> Command {
-        let mut cmd = Command::cargo_bin("medialist").unwrap();
+        let mut cmd = Command::cargo_bin("medialist_cli").unwrap();
         cmd.current_dir(self.dir.path());
         // Isolate the global config dir so tests never read or write the real one.
         cmd.env("XDG_CONFIG_HOME", self.dir.path().join("xdg-config"));

@@ -166,6 +166,8 @@ pub fn import_entries<S: ListStore>(
                     input.episode_runtime,
                     input.runtime,
                     input.playtime,
+                    input.total,
+                    input.value,
                 ) {
                     errors.push(ImportEntryError { index, error });
                     continue;
@@ -239,6 +241,8 @@ mod tests {
             episode_runtime: None,
             runtime: None,
             playtime: None,
+            total: None,
+            value: None,
             specifics: None,
             scores: None,
             completed_date: None,
