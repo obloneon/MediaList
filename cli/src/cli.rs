@@ -4,7 +4,7 @@ use media_list_core::domain::{MediaType, Status};
 
 #[derive(Parser, Clone, Debug)]
 #[command(
-    name = "media",
+    name = "medialist cli",
     version,
     about = "Media list management",
     after_help = "\nEXAMPLES:\n  cli add --title \"Dune\" --media-type book --status planned\n  cli list --list-display-mode all\n  cli show 1\n  cli rate 1 --concept 5 --composition 4 --presentation 5 --personal 5\n  cli update 2 --progress 7 --progress-total 8\n  cli delete 1 --skip-confirm\n  cli config get rating-display"
@@ -399,8 +399,8 @@ pub enum Commands {
     Stats,
 
     #[command(
-        about = "Import media items from JSON Lines",
-        long_about = "Import media items from JSON Lines (one JSON object per line).\n\nEXAMPLES:\n  cli import imports.jsonl\n  cat imports.jsonl | cli import -\n\nEach line is a JSON object with fields: title, media_type, status, release_year, note, tag, parent_id."
+        about = "Export media items",
+        long_about = "Export media items to CSV, Markdown, or JSONL.\n\nEXAMPLES:\n  medialist cli export --format csv --output export.csv\n  medialist cli export --format markdown --completed-only --output export.md\n  medialist cli export --format jsonl --output export.jsonl\n\nUse --completed-only to export only completed entries."
     )]
     Export {
         #[arg(long, value_enum, default_value = "csv", help = "Export format")]
@@ -411,6 +411,10 @@ pub enum Commands {
         completed_only: bool,
     },
 
+    #[command(
+        about = "Import media items",
+        long_about = "Import media items from JSON Lines (one JSON object per line).\n\nEXAMPLES:\n  medialist cli import imports.jsonl\n  cat imports.jsonl | medialist cli import -\n\nEach line is a JSON object with fields: title, media_type, status, release_year, note, tag, parent_id."
+    )]
     Import {
         #[arg(help = "Path to JSON Lines file, or '-' for stdin")]
         path: String,
