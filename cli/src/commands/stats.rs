@@ -96,7 +96,9 @@ pub fn stats(store: &JsonFileStore, text: &Text) -> Result<(), AppError> {
                         board_game_hours += hours;
                     }
                     media_list_core::domain::MediaSpecifics::Film { duration_min } => {
-                        film_minutes += duration_min;
+                        if item.status == media_list_core::domain::Status::Completed {
+                            film_minutes += duration_min;
+                        }
                     }
                 }
 

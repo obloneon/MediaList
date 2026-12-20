@@ -214,7 +214,7 @@ pub(crate) const fn apply_specific_fields(
         match &mut *specifics {
             MediaSpecifics::Series { watched, .. } => *watched = progress,
             MediaSpecifics::Book { read, .. } | MediaSpecifics::Comic { read, .. } => {
-                *read = progress
+                *read = progress;
             }
             _ => {}
         }

@@ -1133,7 +1133,7 @@ fn test_stats_uses_localized_labels() {
             "--media-type",
             "film",
             "--status",
-            "planned",
+            "completed",
             "--runtime",
             "90",
         ])
@@ -1163,6 +1163,52 @@ fn test_stats_uses_localized_labels() {
         .stdout(predicate::str::contains("Film:"))
         .stdout(predicate::str::contains("Videospiel:"))
         .stdout(predicate::str::contains("Book:").not());
+}
+
+#[test]
+fn test_stats_film_hours_only_count_when_completed() {
+    let cli = TestCli::new();
+
+    // Planned film should not contribute film hours.
+    cli.cmd()
+        .args([
+            "add",
+            "--title",
+            "Planned Film",
+            "--media-type",
+            "film",
+            "--status",
+            "planned",
+            "--runtime",
+            "120",
+        ])
+        .assert()
+        .success();
+
+    // Completed film should contribute film hours.
+    cli.cmd()
+        .args([
+            "add",
+            "--title",
+            "Completed Film",
+            "--media-type",
+            "film",
+            "--status",
+            "completed",
+            "--runtime",
+            "90",
+        ])
+        .assert()
+        .success();
+
+    cli.cmd()
+        .args(["stats"])
+        .assert()
+        .success()
+        // Completed film runtime counts (90 min = 1.5 hours).
+        .stdout(predicate::str::contains("1.5 hours"))
+        // Planned film does not add to the total (would be 3.5 hours if it did).
+        .stdout(predicate::str::contains("3.5 hours").not());
 }
 
 #[test]
