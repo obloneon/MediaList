@@ -2,7 +2,7 @@
 
 A command-line application for tracking and managing your personal media collection. Record films, series, books, comics, video games, and board games with ratings, progress, notes, and tags. Organize works into groups such as seasons or film series. Data is stored as JSON and can be browsed, filtered, sorted, and rated through an interactive terminal interface.
 
-Media List is written in Rust as a workspace with two active crates: a core library containing the domain model and application logic, and the `medialist` command-line frontend. The `tui/` and `gui/` directories are non-workspace placeholders for future frontends.
+Media List is written in Rust as a workspace with two active crates: a core library containing the domain model and application logic, and the `medialist_cli` command-line frontend. The `tui/` and `gui/` directories are non-workspace placeholders for future frontends.
 
 ## Features
 
@@ -128,7 +128,7 @@ Series can set an average episode runtime (minutes), films a runtime, and games 
 
 ```sh
 medialist add --title "Breaking Bad" --media-type series --status planned \
-  --episode-runtime 47
+  --episode-runtime 47 --total 62 --value 0
 medialist add --title "Film" --media-type film --status planned --runtime 90
 medialist add --title "Game" --media-type video-game --status started --playtime 2.5
 ```
@@ -487,7 +487,7 @@ MediaList/
 | Crate | Purpose |
 |-------|---------|
 | `media-list-core` | Domain model (`WorkEntry`, `GroupEntry`, `MediaList`), application use cases, JSON storage, validation, scoring, querying, i18n, and configuration. |
-| `medialist` | Interactive command-line interface built on `clap`, `dialoguer`, and `comfy-table`. |
+| `medialist_cli` | Interactive command-line interface built on `clap`, `dialoguer`, and `comfy-table`. |
 
 The core follows a ports-and-adapters style: `ListStore` and `Confirmer` traits define the boundaries that frontends implement.
 
