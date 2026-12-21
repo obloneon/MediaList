@@ -22,7 +22,7 @@ use media_list_core::config::Config;
 use media_list_core::domain::types::RatingDisplay;
 use media_list_core::domain::{Entry, MediaItem, MediaSpecifics, MediaType, Status};
 use media_list_core::error::CoreError;
-use media_list_core::media_config::note_template_key_for;
+use media_list_core::media_config::{criteria_for, Criterion, note_template_key_for};
 use media_list_core::ports::ListStore;
 use media_list_core::query::Filter;
 use media_list_core::storage::JsonFileStore;
@@ -111,6 +111,57 @@ pub fn rate(
             "error-rating-outside",
             &[("criterion", criterion), ("mode", mode_name)],
         )
+    };
+
+    let interactive = concept.is_none()
+        && composition.is_none()
+        && presentation.is_none()
+        && polish.is_none()
+        && personal.is_none();
+
+    let (concept, composition, presentation, polish, personal) = if interactive {
+        let entry = {
+            let list = store.load().map_err(storage_error)?;
+            media_list_core::application::get_media_item(&list, id)
+                .map_err(|error| app_core_message(error, text))?
+                .clone()
+        };
+        let criteria = criteria_for(entry.media_type);
+        let mut concept_val: Option<String> = None;
+        let mut composition_val: Option<String> = None;
+        let mut presentation_val: Option<String> = None;
+        let mut polish_val: Option<String> = None;
+        let mut personal_val: Option<String> = None;
+        for (criterion, _) in criteria {
+            match criterion {
+                Criterion::Concept => {
+                    concept_val = get_optional_input::<String>(text, "prompt-rating-concept", None)?;
+                }
+                Criterion::Composition => {
+                    composition_val =
+                        get_optional_input::<String>(text, "prompt-rating-composition", None)?;
+                }
+                Criterion::Presentation => {
+                    presentation_val =
+                        get_optional_input::<String>(text, "prompt-rating-presentation", None)?;
+                }
+                Criterion::Polish => {
+                    polish_val = get_optional_input::<String>(text, "prompt-rating-polish", None)?;
+                }
+                Criterion::Personal => {
+                    personal_val = get_optional_input::<String>(text, "prompt-rating-personal", None)?;
+                }
+            }
+        }
+        (
+            concept_val,
+            composition_val,
+            presentation_val,
+            polish_val,
+            personal_val,
+        )
+    } else {
+        (concept, composition, presentation, polish, personal)
     };
     let input = RateMediaItemInput {
         id,

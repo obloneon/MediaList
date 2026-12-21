@@ -44,6 +44,11 @@ prompt-playtime = Play time in hours
 prompt-total = Total episode or chapter count
 prompt-progress-value = Progress value
 prompt-progress-total = Progress total
+prompt-rating-concept = Concept rating
+prompt-rating-composition = Composition rating
+prompt-rating-presentation = Presentation rating
+prompt-rating-polish = Polish rating
+prompt-rating-personal = Personal rating
 prompt-show-more = Show more? (y/n)
 
 # Additional media fields

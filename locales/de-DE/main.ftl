@@ -44,6 +44,11 @@ prompt-playtime = Spielzeit in Stunden
 prompt-total = Gesamtanzahl Folgen oder Kapitel
 prompt-progress-value = Fortschrittswert
 prompt-progress-total = Fortschritt gesamt
+prompt-rating-concept = Konzeptbewertung
+prompt-rating-composition = Ausarbeitungsbewertung
+prompt-rating-presentation = Darstellungsbewertung
+prompt-rating-polish = Technikbewertung
+prompt-rating-personal = Persönliche Bewertung
 prompt-show-more = Mehr anzeigen? (j/n)
 
 # Additional media fields

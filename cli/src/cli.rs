@@ -322,7 +322,7 @@ pub enum Commands {
 
     #[command(
         about = "Set ratings for an entry",
-        long_about = "Set ratings for an entry.\n\nValues depend on the active rating display mode (set via --rating-mode or config set rating-display):\n  stars5:     0-5\n  stars10:    0-10\n  decimal10:  0.0-10.0\n  halfstars:  0.0-5.0 (0.5 steps)\n  percent:    0-100\n\nEXAMPLES:\n  cli rate 1 --concept 5 --composition 4 --presentation 5 --personal 5\n  cli --rating-mode percent rate 1 --concept 80 --composition 75"
+        long_about = "Set ratings for an entry.\n\nValues depend on the active rating display mode (set via --rating-mode or config set rating-display):\n  stars5:     0-5\n  stars10:    0-10\n  decimal10:  0.0-10.0\n  halfstars:  0.0-5.0 (0.5 steps)\n  percent:    0-100\n\nIf no rating flags are given, each applicable criterion is prompted for interactively (polish only for video games).\n\nEXAMPLES:\n  cli rate 1 --concept 5 --composition 4 --presentation 5 --personal 5\n  cli --rating-mode percent rate 1 --concept 80 --composition 75"
     )]
     Rate {
         #[arg(help = "Entry ID")]
