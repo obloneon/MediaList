@@ -441,6 +441,7 @@ pub fn print_entry(media_item: &MediaItem, text: &Text, rating_display: RatingDi
         (Criterion::Concept, media_item.scores.concept),
         (Criterion::Composition, media_item.scores.composition),
         (Criterion::Presentation, media_item.scores.presentation),
+        (Criterion::Polish, media_item.scores.polish),
         (Criterion::Personal, media_item.scores.personal),
     ];
     for (criterion, rating) in &criteria {
@@ -606,6 +607,7 @@ pub fn print_group(
             (Criterion::Concept, child.scores.concept),
             (Criterion::Composition, child.scores.composition),
             (Criterion::Presentation, child.scores.presentation),
+            (Criterion::Polish, child.scores.polish),
             (Criterion::Personal, child.scores.personal),
         ];
         for (criterion, rating) in &criteria {
