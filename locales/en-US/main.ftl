@@ -50,6 +50,16 @@ prompt-rating-presentation = Presentation rating
 prompt-rating-polish = Polish rating
 prompt-rating-personal = Personal rating
 prompt-show-more = Show more? (y/n)
+prompt-tag-action = Add, remove, or set tags?
+prompt-tag-names = Tag names (comma-separated)
+tag-action-add = Add tags
+tag-action-remove = Remove tags
+tag-action-set = Set tags
+tag-current-tags = Current tags for entry { $id }:
+tag-no-tags = (no tags)
+tag-added = Tags added
+tag-removed = Tags removed
+tag-set = Tags set
 
 # Additional media fields
 field-runtime-minutes = Runtime

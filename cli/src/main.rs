@@ -617,7 +617,7 @@ fn run_store_command(
             add,
             remove,
             set,
-        } => Ok(commands::tag(&store, &text, id, &add, &remove, &set)?),
+        } => Ok(commands::tag(&store, &text, &verbosity, id, &add, &remove, &set)?),
 
         Commands::Tags => Ok(commands::tags(&store, &text, &verbosity)?),
 

@@ -72,13 +72,14 @@ pub fn rebuild(
     text: &Text,
     verbosity: &Verbosity,
     id: u32,
-    media_type: CliMediaType,
+    media_type: Option<CliMediaType>,
 ) -> Result<(), AppError> {
+    let resolved_media_type = get_media_type(text, media_type)?;
     let out = rebuild_entry_fn(
         store,
         RebuildEntryInput {
             id,
-            media_type: media_type.into(),
+            media_type: resolved_media_type,
         },
     )
     .map_err(|error| core_error(error, text))?;

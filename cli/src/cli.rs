@@ -310,14 +310,14 @@ pub enum Commands {
 
     #[command(
         about = "Rebuild an entry with a different media type",
-        long_about = "Rebuild an entry with a different media type.\n\nThe old entry is replaced by a copy with empty type-specific data and ratings. Groups must be empty.\n\nEXAMPLES:\n  cli rebuild 1 --media-type book"
+        long_about = "Rebuild an entry with a different media type.\n\nThe old entry is replaced by a copy with empty type-specific data and ratings. Groups must be empty.\n\nIf --media-type is omitted, you are prompted for it interactively.\n\nEXAMPLES:\n  cli rebuild 1 --media-type book"
     )]
     Rebuild {
         #[arg(help = "Entry ID")]
         id: u32,
 
         #[arg(short = 'm', long, value_enum, help = "New media type")]
-        media_type: CliMediaType,
+        media_type: Option<CliMediaType>,
     },
 
     #[command(
@@ -385,7 +385,7 @@ pub enum Commands {
 
     #[command(
         about = "Manage tags for an entry",
-        long_about = "Manage tags for an entry.\n\nEXAMPLES:\n  cli tag 1 --add scifi --add drama\n  cli tag 1 --remove drama\n  cli tag 1 --set scifi --tag thriller"
+        long_about = "Manage tags for an entry.\n\nIf no flags are given, you are prompted interactively for the action (add, remove, or set) and the tag names.\n\nEXAMPLES:\n  cli tag 1 --add scifi --add drama\n  cli tag 1 --remove drama\n  cli tag 1 --set scifi drama"
     )]
     Tag {
         #[arg(help = "Entry ID")]

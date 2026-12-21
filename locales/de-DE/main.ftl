@@ -50,6 +50,16 @@ prompt-rating-presentation = Darstellungsbewertung
 prompt-rating-polish = Technikbewertung
 prompt-rating-personal = Persönliche Bewertung
 prompt-show-more = Mehr anzeigen? (j/n)
+prompt-tag-action = Tags hinzufügen, entfernen oder ersetzen?
+prompt-tag-names = Tag-Namen (durch Komma getrennt)
+tag-action-add = Tags hinzufügen
+tag-action-remove = Tags entfernen
+tag-action-set = Tags ersetzen
+tag-current-tags = Aktuelle Tags für Eintrag { $id }:
+tag-no-tags = (keine Tags)
+tag-added = Tags hinzugefügt
+tag-removed = Tags entfernt
+tag-set = Tags gesetzt
 
 # Additional media fields
 field-runtime-minutes = Laufzeit
