@@ -22,7 +22,7 @@ use media_list_core::config::Config;
 use media_list_core::domain::types::RatingDisplay;
 use media_list_core::domain::{Entry, MediaItem, MediaSpecifics, MediaType, Status};
 use media_list_core::error::CoreError;
-use media_list_core::media_config::{criteria_for, Criterion, note_template_key_for};
+use media_list_core::media_config::{Criterion, criteria_for, note_template_key_for};
 use media_list_core::ports::ListStore;
 use media_list_core::query::Filter;
 use media_list_core::storage::JsonFileStore;
@@ -136,7 +136,8 @@ pub fn rate(
         for (criterion, _) in criteria {
             match criterion {
                 Criterion::Concept => {
-                    concept_val = get_optional_input::<String>(text, "prompt-rating-concept", None)?;
+                    concept_val =
+                        get_optional_input::<String>(text, "prompt-rating-concept", None)?;
                 }
                 Criterion::Composition => {
                     composition_val =
@@ -150,7 +151,8 @@ pub fn rate(
                     polish_val = get_optional_input::<String>(text, "prompt-rating-polish", None)?;
                 }
                 Criterion::Personal => {
-                    personal_val = get_optional_input::<String>(text, "prompt-rating-personal", None)?;
+                    personal_val =
+                        get_optional_input::<String>(text, "prompt-rating-personal", None)?;
                 }
             }
         }

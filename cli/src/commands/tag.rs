@@ -25,16 +25,12 @@ pub fn tag(
 
     if interactive {
         let list = store.load().map_err(storage_error)?;
-        let entry = get_media_item(&list, id).map_err(|error| {
-            crate::commands::app_core_message(error, text)
-        })?;
+        let entry = get_media_item(&list, id)
+            .map_err(|error| crate::commands::app_core_message(error, text))?;
 
         let current_tags = &entry.tags;
 
-        verbosity.info(&text.message_with_args(
-            "tag-current-tags",
-            &[("id", &id.to_string())],
-        ));
+        verbosity.info(&text.message_with_args("tag-current-tags", &[("id", &id.to_string())]));
         if current_tags.is_empty() {
             verbosity.info(&text.message("tag-no-tags"));
         } else {
